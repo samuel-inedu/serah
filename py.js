@@ -199,22 +199,39 @@ def _error(e, src, ns):
     m = _message(e, ns)
     _say(type(e).__name__ + (': ' + m if m else ''))
 
+class _NoQuestion(BaseException): pass
+
+def _flat(s): return ' '.join(str(s).lower().split())
+
+def _asked(cards, shown):
+    """Which card is being asked? The last question on the screen. If two end together, the longer one."""
+    shown = _flat(shown); best = None
+    for i, c in enumerate(cards if isinstance(cards, list) else []):
+        q = _flat(c['q']) if isinstance(c, dict) and 'q' in c and 'a' in c else ''
+        at = shown.rfind(q) if q else -1
+        if at >= 0 and (best is None or (at + len(q), len(q)) > best[0]): best = ((at + len(q), len(q)), i)
+    return None if best is None else best[1]
+
 def _program(src, answers, files, env, auto=False):
     """Runs one program. Returns (namespace, state)."""
     FILES.clear(); FILES.update(files); _reset(); _fresh()
     osmod.environ.clear(); osmod.environ.update(env)
     it = iter(answers)
     ns = {'__name__': '__main__', 'open': _open}
-    missed = []
+    missed = []; read = 0; lost = 0; found = False
     def _input(prompt=''):
+        nonlocal read, lost, found
         w.pyout(str(prompt))
         if auto:
-            for i, c in enumerate(ns.get('cards', [])):
-                if c['q'] in str(prompt):
-                    r = c['a']
-                    if auto == 'cards-miss' and i < 2 and i not in missed: missed.append(i); r = 'not this'
-                    _say(r); return r
-            _say(''); return ''
+            # Answer like a person would, from everything shown since the last answer.
+            i = _asked(ns.get('cards'), w.pyget()[read:]); r = ''
+            if i is None:
+                lost += 1
+                if lost == 30: raise _NoQuestion()
+            else:
+                lost = 0; found = True; r = ns['cards'][i]['a']
+                if auto == 'cards-miss' and i < 2 and i not in missed: missed.append(i); r = 'not this'
+            _say(r); read = len(w.pyget()); return r
         for v in it:
             _say(v); return v
         raise _NeedInput()
@@ -227,10 +244,11 @@ def _program(src, answers, files, env, auto=False):
                 except BaseException as e:
                     _say('FAILED  ' + k + '  ' + type(e).__name__ + (': ' + _message(e, ns) if str(e) else ''))
     except _NeedInput: return ns, 'input'
+    except _NoQuestion: return ns, 'hidden'
     except SystemExit: return ns, 'ok'
     except BaseException as e:
         _error(e, src, ns); return ns, 'error'
-    return ns, 'ok'
+    return ns, 'hidden' if lost and not found and ns.get('cards') else 'ok'
 
 def _entry(kind, payload):
     d = _json.loads(payload)
@@ -247,6 +265,7 @@ def _entry(kind, payload):
         fail = None
         if state == 'error': fail = 'It stopped with an error: ' + out.strip().split(chr(10))[-1]
         elif state == 'input': fail = 'It asked for more answers than expected. Count your input lines.'
+        elif state == 'hidden': fail = "Your program asked for an answer, but I couldn't see a question from your cards on the screen. Show the card's q before you ask."
         else:
             tns = dict(ns=ns, out=out, src=d['src'], files=FILES, requests=requests, ZeroDivisionError=ZeroDivisionError)
             try: exec(code, tns)
