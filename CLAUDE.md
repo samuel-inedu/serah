@@ -1,6 +1,6 @@
-# Manabi Works
+# Serah
 
-A free path into a tech career, taught through two things: understanding and practice. The first route is AI engineering, and Python is only its first stage, so never describe Manabi Works as a Python course. If a change serves neither, question it.
+A free path into a tech career, taught through two things: understanding and practice. The first route is AI engineering, and Python is only its first stage, so never describe Serah as a Python course. If a change serves neither, question it.
 
 The owner is learning Python and AI engineering while building this. Explain each change in plain words before making it, and say why. Don't assume they know a term. Ask before anything becomes public or is deleted.
 
@@ -12,7 +12,7 @@ Read `ENGINEERING.md` for the standard this project is held to, `ARCHITECTURE.md
 - `src/lessons_a.py` and `src/lessons_b.py` hold the lessons. `src/lessons_extra.py` holds the everyday pictures, the reason each clean solution is written that way, and four bigger projects. `src/lessons_projects.py` holds the other eight, the time frames, each project's MVP, the tech words and the "What really happens when" answers. `src/build.py` runs each example in real Python, records every step for the "See it run" view, and writes `lessons.js`. Never edit `lessons.js` by hand.
 - `py.js` runs learners' code in a web worker using Brython. It has practice versions of files, `requests` and `os.environ`. A program that runs over 5 seconds is stopped.
 - `pylib.js` is a small part of Brython's standard library. `random` in it is our own short version.
-- Progress is in localStorage under `learning-space-v1`, from before the project was called Manabi Works. Keep that key and the exercise ids (`lesson.index`), or people lose their progress.
+- Progress is in localStorage under `learning-space-v1`, from before the project was called Serah. Keep that key and the exercise ids (`lesson.index`), or people lose their progress.
 
 ## Who works here
 

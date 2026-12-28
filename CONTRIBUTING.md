@@ -23,6 +23,6 @@ python tests/page.py
 
 **Used AI to help?** That's fine. Say so, and only send lines you can explain.
 
-**Who owns what:** you keep the rights to anything you send. By sending it, you confirm that you may share it, and you let Manabi Works's owner use, change and license it as part of Manabi Works, including in paid work.
+**Who owns what:** you keep the rights to anything you send. By sending it, you confirm that you may share it, and you let Serah's owner use, change and license it as part of Serah, including in paid work.
 
 Be kind. Someone's first question here might be their first question anywhere.

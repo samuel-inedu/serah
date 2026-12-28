@@ -1,6 +1,6 @@
 # Plan
 
-Manabi Works is a free path into a tech career. The first route is AI engineering, and Python is its first stage.
+Serah is a free path into a tech career. The first route is AI engineering, and Python is its first stage.
 
 Two things decide what we build: does it help people understand, and does it give them practice? If it does neither, it waits.
 

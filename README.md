@@ -1,4 +1,4 @@
-# Manabi Works
+# Serah
 
 **Build your way into a tech career. Free, in your browser, with nothing to install.**
 
@@ -6,7 +6,7 @@
 
 ![Stepping through a Python loop line by line, while the values in memory change beside it](docs/see-it-run.gif)
 
-Most courses let you watch and move on. Here, a lesson counts only when you've built something that works. You finish with projects you can open, explain and change in front of an employer. (Manabi is Japanese for learning.)
+Most courses let you watch and move on. Here, a lesson counts only when you've built something that works. You finish with projects you can open, explain and change in front of an employer.
 
 ## The first route: AI engineering
 
@@ -51,6 +51,6 @@ Want to fix or write a lesson? Start with [CONTRIBUTING.md](CONTRIBUTING.md). [A
 
 ## Licence
 
-Manabi Works is free to learn from, and [all rights are reserved](LICENSE). The code you write in the lessons is yours. To reuse the lessons or the site, ask first.
+Serah is free to learn from, and [all rights are reserved](LICENSE). The code you write in the lessons is yours. To reuse the lessons or the site, ask first.
 
 Python runs in the browser with [Brython](https://brython.info), under its own [licence](THIRD-PARTY.md). Video links go to Harvard's CS50 Python course on freeCodeCamp.

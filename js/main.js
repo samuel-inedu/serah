@@ -81,13 +81,13 @@ function route() {
                 : lost();
   document.title =
     l || p
-      ? `${(l || p).t} - Manabi Works`
+      ? `${(l || p).t} - Serah`
       : {
-          projects: 'Projects - Manabi Works',
-          words: 'Words to know - Manabi Works',
-          terminal: 'Terminal - Manabi Works',
-          post: 'Share your day - Manabi Works',
-        }[h] || 'Manabi Works: build your way into a tech career';
+          projects: 'Projects - Serah',
+          words: 'Words to know - Serah',
+          terminal: 'Terminal - Serah',
+          post: 'Share your day - Serah',
+        }[h] || 'Serah: build your way into a tech career';
   document.querySelectorAll('header a').forEach((a) => {
     const on =
       a.hash === '#' + h ||
