@@ -12,7 +12,7 @@ export default function App(){
     <a className="skip" href="#main">Skip to lessons</a>
     <TopBar dark={dark} setDark={setDark} done={done}/>
     <main id="main">
-      <div className="in"><div className="head"><span className="logotile"><span className="logo"/></span><p><b>{done?'Welcome back':'Learn and build'}</b><span>Your lessons and projects</span></p><div>{done>0&&<Ask className="only"/>}<Theme className="only" dark={dark} setDark={setDark}/></div></div><Progress done={done}/></div>
+      <div className="in"><div className="head"><span className="logo"/><p><b>{done?'Welcome back':'Learn and build'}</b><span>Your lessons and projects</span></p><div>{done>0&&<Ask className="only"/>}<Theme className="only" dark={dark} setDark={setDark}/></div></div><Progress done={done}/></div>
       <Road/><Lessons done={done}/>
       <footer className="in">Nobody can promise you a job. What you'll have is real work that you can open, explain and change in front of someone. Your code and progress stay in this browser, and clearing its data removes them.</footer>
     </main>
