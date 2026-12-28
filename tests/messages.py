@@ -42,6 +42,28 @@ with sync_playwright() as p:
         need('No module named' in out and NOTE not in out, f"{src}: keeps Python's normal message")
     need(run('import math, json, random, os, re, sys\nprint("fine")') == 'fine', 'libraries we have still work')
 
+    for src, want in (
+        ('from random import randit', "ImportError: cannot import name 'randit' from 'random'. Did you mean: 'randint'?"),
+        ('from random import (\n  choice,\n  shufle as s)', "ImportError: cannot import name 'shufle' from 'random'. Did you mean: 'shuffle'?"),
+        ('from math import squareroot', "ImportError: cannot import name 'squareroot' from 'math'"),
+        ('from json import lods', "ImportError: cannot import name 'lods' from 'json'. Did you mean: 'loads'?"),
+        ('from requests import gett', "ImportError: cannot import name 'gett' from 'requests'. Did you mean: 'get'?"),
+        ('import random\nrandom.randit(1, 2)', "AttributeError: module 'random' has no attribute 'randit'. Did you mean: 'randint'?"),
+        ('"hi".uper()', "AttributeError: 'str' object has no attribute 'uper'. Did you mean: 'upper'?"),
+        ('import math\nmath.squareroot(4)', "AttributeError: module 'math' has no attribute 'squareroot'"),
+        ('import json.nothing', "ModuleNotFoundError: No module named 'json.nothing'"),
+        ('from maths import sqrt', "ModuleNotFoundError: No module named 'maths'"),
+        ('raise ModuleNotFoundError("my own")', 'ModuleNotFoundError: my own'),
+        ('raise ImportError("my own")', 'ImportError: my own'),
+        ('class A:\n    def __dir__(self): return 1 / 0\nA().foo', "AttributeError: 'A' object has no attribute 'foo'"),
+        ('raise AttributeError("my own")', 'AttributeError: my own'),
+        ('try:\n    from math import nope\nexcept ImportError as e:\n    print(e)', "cannot import name 'nope' from 'math'"),
+        ('from math import sqrt as s, floor\nprint(s(9), floor(2.5))', '3.0 2'),
+        ('import os.path\nprint(os.path.exists("x"))', 'False'),
+    ):
+        last = run(src).split('\n')[-1]
+        need(last == want, f'{src!r}: {last}')
+
     lies = [m for m in LEFT_OUT if m not in sys.stdlib_module_names]
     need(LEFT_OUT and not lies, f'every library on the list really comes with Python {lies}')
     here = [m for m in LEFT_OUT if NOTE not in run(f'import {m}')]
