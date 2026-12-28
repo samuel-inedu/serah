@@ -21,6 +21,7 @@ The site is plain files. No server runs our code, so it costs nothing to host an
 | `src/lessons_a.py`, `lessons_b.py` | The 12 lessons | Plain text, so anyone can fix a sentence |
 | `src/lessons_projects.py`, `lessons_extra.py` | Projects, time frames, everyday pictures, tech words | One project for each lesson, and the build stops if one is missing |
 | `src/build.py` | Runs each example in real Python, records every step, writes `lessons.js` | "See it run" shows what Python really did, not what we think it does |
+| `src/build_pylib.py`, `pylib_random.py` | Makes `brython.min.js` and `pylib.js` from one official Brython release, with our own short `random` | Anyone can update Brython with one command, and the two files can't come from different versions |
 | `js/main.js` | Starts the app and moves between pages | One place to see every page there is |
 | `js/page.js`, `js/progress.js` | Shared helpers, and what the learner has done | Everything else builds on these two |
 | `js/editor.js`, `js/python.js` | The editor, the terminal, and the messages to the Python runner | Kept apart so either can be replaced |
@@ -30,6 +31,7 @@ The site is plain files. No server runs our code, so it costs nothing to host an
 | `brython.min.js`, `pylib.js` | Python, written in JavaScript | About 0.3 MB, downloaded only when someone opens an editor |
 | `tests/verify.py` | Checks every answer and every starting version | A wrong lesson would teach many people the wrong thing |
 | `tests/page.py` | Checks size, labels, tap targets and what happens when things fail | Most learners won't have a fast phone or a good signal |
+| `tests/pylib.py` | Checks that Python never looks on the network for a library we don't have | Each try is a wasted trip, and slow ones were mistaken for an endless loop |
 | `fonts/` | Our own copies of the fonts | Opening a page never contacts another company's server |
 
 ## What happens when someone presses "Check my answer"

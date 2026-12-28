@@ -11,7 +11,7 @@ Read `ENGINEERING.md` for the standard this project is held to, `ARCHITECTURE.md
 - `index.html` is the page and its styles. `js/` is the behaviour, in small files with one job each. `js/main.js` starts it. No framework, and nothing to build for the page itself.
 - `src/lessons_a.py` and `src/lessons_b.py` hold the lessons. `src/lessons_extra.py` holds the everyday pictures, the reason each clean solution is written that way, and four bigger projects. `src/lessons_projects.py` holds the other eight, the time frames, each project's MVP, the tech words and the "What really happens when" answers. `src/build.py` runs each example in real Python, records every step for the "See it run" view, and writes `lessons.js`. Never edit `lessons.js` by hand.
 - `py.js` runs learners' code in a web worker using Brython. It has practice versions of files, `requests` and `os.environ`. A program that runs over 5 seconds is stopped.
-- `pylib.js` is a small part of Brython's standard library. `random` in it is our own short version.
+- `pylib.js` is a small part of Brython's standard library. `random` in it is our own short version, from `src/pylib_random.py`. `src/build_pylib.py` makes `pylib.js` and `brython.min.js`, so never edit those by hand.
 - Progress is in localStorage under `learning-space-v1`, from before the project was called Serah. Keep that key and the exercise ids (`lesson.index`), or people lose their progress.
 
 ## Who works here
@@ -70,7 +70,7 @@ The learner doesn't care which tools we used. They care that it works on an old 
 
 ## Before you say it's done
 
-Run `python src/build.py`, then `python tests/verify.py` and `python tests/page.py`. Both must end with `PROBLEMS: 0`. The first means every solution passes, every starting version fails, and the examples match real Python. The second means the page is still light, works without anyone else's server, and copes when things fail. Then try the change in a browser at 375 pixels wide. Before anything goes public, go through the list in `ENGINEERING.md`.
+Run `python src/build.py`, then `python tests/verify.py` and `python tests/page.py`. Both must end with `PROBLEMS: 0`. The first means every solution passes, every starting version fails, and the examples match real Python. The second means the page is still light, works without anyone else's server, and copes when things fail. If you changed `py.js` or the Python library, run `python tests/pylib.py` too. Then try the change in a browser at 375 pixels wide. Before anything goes public, go through the list in `ENGINEERING.md`.
 
 ## Don't
 

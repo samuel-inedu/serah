@@ -21,5 +21,9 @@ jobs:
       - run: python src/build.py
       - name: lessons.js matches the lesson files
         run: git diff --exit-code lessons.js
+      - run: python src/build_pylib.py
+      - name: brython.min.js and pylib.js match the official release
+        run: git diff --exit-code brython.min.js pylib.js
       - run: python tests/verify.py
       - run: python tests/page.py
+      - run: python tests/pylib.py
