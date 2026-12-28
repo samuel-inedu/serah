@@ -42,6 +42,33 @@ with sync_playwright() as p:
         need('No module named' in out and NOTE not in out, f"{src}: keeps Python's normal message")
     need(run('import math, json, random, os, re, sys\nprint("fine")') == 'fine', 'libraries we have still work')
 
+    # Lesson 1 says to go to the line the error names, so it has to be the line real Python names.
+    for src in (
+        'x = 1\n  y = 2\nprint(x)',
+        '  x = 1\nprint(x)',
+        'x = 1\n\n# note\n   y = 2\nprint(x)\nprint(x)',
+        'def f():\n    a = 1\n      b = 2\n    return a\nf()',
+        'x = [1,\n      2]\n  y = 3\nprint(x)',
+        'x = 1\n  y = (2\nprint(x)',
+        'x = 1\n  y = 2\nprint("a',
+        'if True:\n    x = 1\n  y = 2\nprint(x)',
+        'if True:\n    x = 1\n   else:\n    x = 2\n',
+        'def f():\nprint(1)\n',
+        'while True:\n',
+        'def f():\n    if True:',
+        'if True\n    x = 1\n',
+        'x = (1,\n2\nprint(x)\n',
+        'x = 1\ny = "a\nprint(y)',
+        'print("a"\n',
+    ):
+        try:
+            compile(src, 'main.py', 'exec')
+            want = None
+        except SyntaxError as e:
+            want = [f'File "main.py", line {e.lineno}', e.text.strip(), f'{type(e).__name__}: {e.msg}']
+        got = [line.strip() for line in run(src).split('\n')]
+        need(got == want, f'{src!r}: {got}' + ('' if got == want else f' but Python says {want}'))
+
     lies = [m for m in LEFT_OUT if m not in sys.stdlib_module_names]
     need(LEFT_OUT and not lies, f'every library on the list really comes with Python {lies}')
     here = [m for m in LEFT_OUT if NOTE not in run(f'import {m}')]
