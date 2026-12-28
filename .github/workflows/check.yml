@@ -27,3 +27,4 @@ jobs:
       - run: python tests/verify.py
       - run: python tests/page.py
       - run: python tests/pylib.py
+      - run: python tests/messages.py
