@@ -18,6 +18,19 @@ importScripts('brython.min.js', 'pylib.js');
 // so on a slow connection `import numpy` ran out of time and was called an endless loop. Now it looks only in pylib.js.
 const { finders } = __BRYTHON__;
 finders.stdlib_static = finders.path = finders.VFS;
+// For `from random import randit`, Brython looks for a library called `random.randit` and then says that's missing.
+// Python says the name is wrong, so we do too.
+const B = __BRYTHON__;
+const load = B.$__import__;
+B.$__import__ = (lib, globals, locals, names) => {
+  try {
+    return load(lib, globals, locals, names);
+  } catch (err) {
+    const name = [...(names || [])].find((n) => err.name === lib + '.' + n);
+    if (!name || !B.imported[lib]) throw err;
+    B.RAISE(B.builtins.ImportError, `cannot import name '${name}' from '${lib}'`);
+  }
+};
 const RUNNER = `
 from browser import self as w
 import sys, json as _json, re as _re
@@ -126,12 +139,13 @@ def _remove(p):
     if p not in FILES: raise FileNotFoundError("[Errno 2] No such file or directory: '%s'" % p)
     del FILES[p]
 osmod.remove = _remove
-osmod.path = _Mod(); osmod.path.exists = lambda p: p in FILES
+osmod.path = _Mod(); osmod.path.__name__ = 'os.path'; osmod.path.exists = lambda p: p in FILES
 
 def _fresh():
-    _modules['requests'] = requests; _modules['os'] = osmod
+    _modules['requests'] = requests; _modules['os'] = osmod; _modules['os.path'] = osmod.path; _modules['requests.exceptions'] = requests
 
 def _near(name, names):
+    if len(name) < 2: return None  # any other single letter would look close
     best, score = None, 3
     for n in names:
         if n.startswith('_') or abs(len(n) - len(name)) > 2: continue
@@ -158,6 +172,13 @@ def _message(e, ns):
     if isinstance(e, ModuleNotFoundError) and (e.name or '').split('.')[0] in LEFT_OUT:
         m += ". It's a real part of Python, but this small editor leaves it out. It works in Python on your own computer."
     if m == 'string indices must be integers': m += ", not 'str'"
+    if isinstance(e, AttributeError) and isinstance(e.obj, _Mod): m = m.replace("'_Mod' object", "module '%s'" % e.obj.__name__)
+    if 'Did you mean' not in m:
+        r = _re.match("cannot import name '(.+)' from '(.+)'", m) if isinstance(e, ImportError) else None
+        name, there = (r.group(1), _modules.get(r.group(2))) if r else (e.name, e.obj) if isinstance(e, AttributeError) else (None, None)
+        try: n = name and there is not None and _near(name, dir(there))
+        except Exception: n = None  # their own class can break dir()
+        if n: m += ". Did you mean: '%s'?" % n
     if isinstance(e, NameError) and 'Did you mean' not in m:
         r = _re.match("name '(.+)' is not defined", m)
         if r:
