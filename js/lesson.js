@@ -192,9 +192,10 @@ function practice(box, id, e, intro, onPass) {
   // Look it up each time: another tab may have replaced the saved data since this page opened.
   const mine = () => (state.ex[id] ||= {});
   let tries = 0,
-    hint = 0;
+    hint = 0,
+    old = e.s; // what Start over cleared, so it can come back
   box.innerHTML = `${intro}${labHTML('lab', '<button data-reset>Start over</button>')}
-<div class="row" style="margin-top:14px"><button class="main" data-check>Check my answer</button><button data-hint>Give me a hint</button><button data-answer hidden>Show one answer</button></div><div data-msg role="status"></div>`;
+<div class="row" style="margin-top:14px"><button class="main" data-check>Check my answer</button><button data-hint>Give me a hint</button><button data-answer hidden>Show one answer</button><button data-back hidden>Bring my code back</button></div><div data-msg role="status"></div>`;
   const ed = lab($('#lab'), {
       code: mine().code ?? e.s,
       files: e.F || {},
@@ -209,8 +210,20 @@ function practice(box, id, e, intro, onPass) {
     };
   const code = `<pre class="prompt" style="background:var(--bg)">${esc(e.a)}</pre>`;
   $('[data-reset]').onclick = () => {
+    if (ed.code === e.s) return;
+    old = ed.code;
     ed.code = e.s;
-    msg.innerHTML = '';
+    $('[data-back]').hidden = false;
+    say('<p>You\'re back at the start. If you didn\'t mean to, press "Bring my code back".</p>');
+    msg.scrollIntoView({ block: 'nearest' }); // on a phone it lands just below the screen
+  };
+  // Swap, so anything typed since Start over isn't lost either.
+  $('[data-back]').onclick = (ev) => {
+    [ed.code, old] = [old, ed.code];
+    const more = old !== e.s;
+    ev.currentTarget.hidden = !more;
+    say(`<p>Your code is back.${more ? ' Press the button again for what you typed after starting over.' : ''}</p>`);
+    if (!more) ed.focus();
   };
   $('[data-hint]').onclick = () => {
     say(`<p>${md(e.h[Math.min(hint, e.h.length - 1)])}</p>`);
