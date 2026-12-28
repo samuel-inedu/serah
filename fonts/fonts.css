@@ -1,0 +1,4 @@
+/* Loaded by js/main.js after the page has something to read, so a slow connection gets the lesson first. */
+@font-face{font-family:"Inter";src:url(inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(inter-tight.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(jetbrains-mono.woff2) format("woff2");font-weight:400 600;font-display:swap}

@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Manabi Works: build your way into a tech career</title>
+    <!-- Allow only our own files. If someone's text ever slips into the page as code, the browser refuses to run it. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'"
+    />
+    <meta
+      name="description"
+      content="A free path into a tech career. Understand why things work, build a real project after every lesson, and finish with work you can show employers. The first route is AI engineering, starting with Python."
+    />
+    <meta property="og:title" content="Manabi Works: build your way into a tech career" />
+    <meta
+      property="og:description"
+      content="Understand why things work, then build something real after every lesson. Free. First route: AI engineering, starting with Python."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://YOUR-USERNAME.github.io/manabi/" />
+    <meta property="og:image" content="https://YOUR-USERNAME.github.io/manabi/docs/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#00463c" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="docs/icon-180.png" />
+    <!-- Ask for every script at once, so a slow connection doesn't wait for them one after another. -->
+    <link rel="modulepreload" href="js/editor.js" />
+    <link rel="modulepreload" href="js/extras.js" />
+    <link rel="modulepreload" href="js/formats.js" />
+    <link rel="modulepreload" href="js/home.js" />
+    <link rel="modulepreload" href="js/lesson.js" />
+    <link rel="modulepreload" href="js/main.js" />
+    <link rel="modulepreload" href="js/page.js" />
+    <link rel="modulepreload" href="js/progress.js" />
+    <link rel="modulepreload" href="js/projects.js" />
+    <link rel="modulepreload" href="js/python.js" />
+    <link rel="modulepreload" href="js/quiz.js" />
+    <link rel="modulepreload" href="js/share.js" />
+    <meta
+      name="claude:search"
+      content="Manabi Works, a free, interactive path into a tech career for beginners and people with some experience. The first route is AI engineering, and its Python stage is open now, laid out like a transit line with twelve stops. Every lesson ends with a checked project built from a list of needs, with a time frame. Learners read, listen to or step through each idea, write code in an editor with a working terminal, pass checks, find mistakes in AI-style code and make a LinkedIn post about each day. Deep green, lime and coral look."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --deep: #00463c;
+        --lime: #e6f5c8;
+        --coral: #ff6f59;
+        --bg: light-dark(#fff, #071f1b);
+        --ink: light-dark(#10201c, #eaf3ee);
+        --soft: light-dark(#4a5d57, #a9beb6);
+        --line: light-dark(#cfdad5, #21443d);
+        --pane: light-dark(#f1f6ee, #0d2c27);
+        --hot: light-dark(#b3321d, #ff9584);
+        --good: light-dark(#00614f, #a9e5a0);
+        --tag: light-dark(#00463c, #e6f5c8);
+        --tagink: light-dark(#fff, #00352d);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.6 Inter,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Inter Tight', Inter, system-ui, sans-serif;
+        font-weight: 700;
+        line-height: 1.1;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 50px);
+        letter-spacing: -0.015em;
+      }
+      h2 {
+        font-size: clamp(24px, 3vw, 32px);
+      }
+      h3 {
+        font-size: 19px;
+        line-height: 1.25;
+      }
+      p {
+        margin: 0 0 14px;
+        max-width: 66ch;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      code {
+        font:
+          0.9em 'JetBrains Mono',
+          ui-monospace,
+          monospace;
+        background: var(--pane);
+        padding: 1px 5px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+      .in {
+        max-width: 1180px;
+        margin: auto;
+        padding-inline: max(16px, 4vw);
+      }
+      .band {
+        background: var(--deep);
+        color: #fff;
+      }
+      .band code {
+        background: #ffffff22;
+      }
+      button,
+      .btn {
+        font:
+          600 16px/1.2 Inter,
+          system-ui,
+          sans-serif;
+        min-height: 44px;
+        padding: 11px 18px;
+        border-radius: 8px;
+        border: 1.5px solid var(--tag);
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .main {
+        background: var(--tag);
+        color: var(--tagink);
+        border-color: var(--tag);
+      }
+      .band .main {
+        background: var(--lime);
+        color: #00352d;
+        border-color: var(--lime);
+      }
+      .band button,
+      .band .btn {
+        border-color: #ffffff66;
+      }
+      :focus-visible {
+        outline: 3px solid var(--coral);
+        outline-offset: 2px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      .seg {
+        display: inline-flex;
+        border: 1.5px solid var(--line);
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .band .seg {
+        border-color: #ffffff55;
+      }
+      .seg button {
+        border: 0;
+        border-radius: 0;
+        padding-inline: 16px;
+      }
+      .seg [aria-pressed='true'] {
+        background: var(--tag);
+        color: var(--tagink);
+      }
+      .band .seg [aria-pressed='true'] {
+        background: var(--lime);
+        color: #00352d;
+      }
+      input,
+      textarea {
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        width: 100%;
+      }
+      .small {
+        font-size: 15px;
+        color: var(--soft);
+      }
+      .band .small {
+        color: #cfe3da;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      header .in {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 22px;
+        padding-block: 10px;
+      }
+      header nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 22px;
+      }
+      header b {
+        font:
+          700 20px 'Inter Tight',
+          Inter,
+          sans-serif;
+        margin-right: auto;
+      }
+      header a {
+        color: #fff;
+        text-decoration: none;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        font-weight: 500;
+      }
+      @media (max-width: 480px) {
+        header .in {
+          gap: 0;
+        }
+        header nav {
+          width: 100%;
+          gap: 0;
+          justify-content: space-between;
+        }
+        header b {
+          width: 100%;
+          padding-top: 4px;
+        }
+        header a {
+          font-size: 16px;
+        }
+      }
+      header a[aria-current] {
+        box-shadow: inset 0 -3px var(--lime);
+      }
+    </style>
+    <header class="band">
+      <div class="in">
+        <b>Manabi Works</b>
+        <nav aria-label="Main">
+          <a href="#lessons">Lessons</a><a href="#projects">Projects</a><a href="#words">Words</a
+          ><a href="#terminal">Terminal</a><a href="#post">Share</a>
+        </nav>
+      </div>
+    </header>
+    <style>
+      .hero .in {
+        padding-block: clamp(22px, 4vw, 52px) clamp(28px, 4vw, 56px);
+      }
+      .hero p {
+        font-size: 19px;
+        color: #dcebe4;
+        margin: 14px 0 20px;
+      }
+      .pick {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 28px;
+        margin: 20px 0 4px;
+      }
+      .pick span {
+        display: block;
+        font-size: 15px;
+        color: #cfe3da;
+        margin-bottom: 6px;
+      }
+      .map {
+        list-style: none;
+        margin: 34px 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        row-gap: 34px;
+        position: relative;
+      }
+      .map li {
+        position: relative;
+      }
+      .map li::before {
+        content: '';
+        position: absolute;
+        top: 13px;
+        height: 8px;
+        left: 0;
+        right: 0;
+        background: var(--lime);
+      }
+      .map li:nth-child(1)::before {
+        left: 50%;
+      }
+      .map li:nth-child(12)::before {
+        left: 50%;
+      }
+      .map li:nth-child(6)::before {
+        right: 50%;
+      }
+      .map li:nth-child(7)::before {
+        right: 50%;
+      }
+      .map li:nth-child(6)::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        width: calc(50% + 2px);
+        top: 13px;
+        height: calc(100% + 26px);
+        border: 8px solid var(--lime);
+        border-left: 0;
+        border-radius: 0 28px 28px 0;
+      }
+      .map a {
+        position: relative;
+        z-index: 1;
+        display: block;
+        text-align: center;
+        color: #fff;
+        text-decoration: none;
+        padding: 0 4px;
+        font-weight: 500;
+        line-height: 1.25;
+        font-size: 15px;
+      }
+      .map i {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        margin: 0 auto 10px;
+        border-radius: 50%;
+        background: var(--deep);
+        border: 6px solid var(--lime);
+      }
+      .map .done i {
+        background: var(--lime);
+      }
+      .map .done i::after {
+        content: '';
+        width: 12px;
+        height: 6px;
+        border: solid #00352d;
+        border-width: 0 0 3px 3px;
+        transform: rotate(-45deg) translate(1px, -1px);
+      }
+      .map .here i {
+        background: var(--coral);
+        border-color: #fff;
+      }
+      .map small {
+        display: block;
+        font-size: 13px;
+        color: #cfe3da;
+      }
+      .map .here small {
+        color: #ffc2b8;
+        font-weight: 600;
+      }
+      @media (min-width: 721px) {
+        .map li:nth-child(n + 7) {
+          order: 1;
+        }
+        .map li:nth-child(7) {
+          grid-column: 6;
+        }
+        .map li:nth-child(8) {
+          grid-column: 5;
+        }
+        .map li:nth-child(9) {
+          grid-column: 4;
+        }
+        .map li:nth-child(10) {
+          grid-column: 3;
+        }
+        .map li:nth-child(11) {
+          grid-column: 2;
+        }
+        .map li:nth-child(12) {
+          grid-column: 1;
+        }
+        .map li:nth-child(n + 7) {
+          grid-row: 2;
+        }
+      }
+      @media (max-width: 720px) {
+        .map {
+          grid-template-columns: 1fr;
+          row-gap: 0;
+          margin-top: 26px;
+        }
+        .map li::before {
+          left: 13px !important;
+          right: auto !important;
+          width: 8px;
+          top: 0;
+          height: 100%;
+        }
+        .map li:first-child::before {
+          top: 17px;
+        }
+        .map li:last-child::before {
+          height: 17px;
+        }
+        .map li::after {
+          display: none !important;
+        }
+        .map a {
+          display: grid;
+          grid-template-columns: 34px 1fr;
+          gap: 0 14px;
+          text-align: left;
+          padding: 8px 0;
+          align-items: center;
+          min-height: 52px;
+          font-size: 17px;
+        }
+        .map i {
+          margin: 0;
+          grid-row: span 2;
+        }
+        .map a:not(:has(small)) span {
+          grid-row: span 2;
+        }
+      }
+      .sec {
+        padding-block: clamp(28px, 4.5vw, 58px);
+      }
+      .sec h2 {
+        margin-bottom: 18px;
+      }
+      .three {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+        gap: 26px 40px;
+      }
+      .four {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+      }
+      .three h3 + p {
+        margin-top: 6px;
+      }
+      .three ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+      .three li {
+        margin-bottom: 6px;
+      }
+      ol.road {
+        list-style: none;
+        margin: 22px 0 14px;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+        gap: 26px 28px;
+      }
+      .road li {
+        border-top: 8px solid var(--line);
+        padding-top: 14px;
+        position: relative;
+      }
+      .road li.on {
+        border-color: var(--coral);
+      }
+      .road p {
+        margin: 8px 0 0;
+      }
+      .road small {
+        font:
+          600 14px Inter,
+          sans-serif;
+        color: var(--hot);
+      }
+      .lime {
+        background: light-dark(#e6f5c8, #0f3a32);
+      }
+    </style>
+    <p
+      id="lost"
+      class="in"
+      role="alert"
+      hidden
+      style="max-width: none; margin: 0; padding-block: 12px; background: var(--coral); color: #2a0b05"
+    >
+      This browser isn't saving your work, so it will be gone when you close the page. Private browsing or full storage
+      usually causes this. Copy anything you want to keep.
+    </p>
+    <main id="app" tabindex="-1" style="outline: 0">
+      <section class="in sec">
+        <h1>Manabi Works</h1>
+        <p style="margin-top: 14px">
+          Loading the lessons. If this doesn't change, check your connection and refresh the page.
+        </p>
+        <noscript
+          ><p>
+            Manabi Works runs Python inside your browser, so it needs JavaScript. Please turn it on and refresh.
+          </p></noscript
+        >
+      </section>
+    </main>
+    <style>
+      .lhead .in {
+        padding-block: 22px 30px;
+      }
+      .lhead a {
+        color: #fff;
+      }
+      .lhead p {
+        font-size: 20px;
+        color: var(--lime);
+        margin: 12px 0 0;
+      }
+      .step {
+        border-bottom: 1px solid var(--line);
+      }
+      .pic {
+        font-size: 20px;
+        line-height: 1.5;
+        border-radius: 12px;
+        background: light-dark(#e6f5c8, #0f3a32);
+        padding: 18px 22px;
+        max-width: 760px;
+        margin-bottom: 22px;
+      }
+      details {
+        margin: 0 0 14px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .need {
+        max-width: 70ch;
+        padding-left: 24px;
+        margin: 14px 0;
+      }
+      .need li {
+        margin-bottom: 9px;
+      }
+      .proj a {
+        text-decoration-thickness: 2px;
+      }
+      .road li.ok {
+        border-color: var(--tag);
+      }
+      .idea p {
+        font-size: 18px;
+      }
+      .say {
+        list-style: none;
+        margin: 18px 0 0;
+        padding: 0;
+        font-size: 19px;
+      }
+      .say li {
+        padding: 7px 12px;
+        border-radius: 8px;
+        max-width: 62ch;
+      }
+      .say .on {
+        background: light-dark(#e6f5c8, #18574b);
+      }
+      .see {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 18px;
+        margin-top: 18px;
+      }
+      .see pre {
+        margin: 0;
+        background: #06201b;
+        color: #dcebe4;
+        border-radius: 10px;
+        padding: 14px 0;
+        font:
+          15px/1.75 'JetBrains Mono',
+          ui-monospace,
+          monospace;
+        overflow-x: auto;
+      }
+      .see pre span {
+        display: block;
+        padding: 0 16px;
+        min-width: max-content;
+      }
+      .see pre .on {
+        background: var(--lime);
+        color: #06201b;
+      }
+      .see pre .bad {
+        background: var(--coral);
+        color: #06201b;
+      }
+      .mem {
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 14px;
+        min-height: 170px;
+      }
+      .mem h4,
+      .scr h4 {
+        margin: 0 0 8px;
+        font:
+          600 15px Inter,
+          sans-serif;
+        color: var(--soft);
+      }
+      .box {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        margin-bottom: 9px;
+      }
+      .box b {
+        background: var(--tag);
+        color: var(--tagink);
+        border-radius: 5px 14px 14px 5px;
+        padding: 3px 14px 3px 9px;
+        font:
+          600 14px 'JetBrains Mono',
+          monospace;
+      }
+      .box span {
+        border: 1.5px solid var(--tag);
+        border-radius: 8px;
+        padding: 4px 10px;
+        font:
+          14px/1.5 'JetBrains Mono',
+          monospace;
+        overflow-wrap: anywhere;
+      }
+      .box em {
+        font:
+          normal 14px Inter,
+          sans-serif;
+        color: var(--soft);
+      }
+      .box.new span {
+        background: var(--coral);
+        border-color: var(--coral);
+        color: #2a0b05;
+      }
+      .scr {
+        margin-top: 12px;
+      }
+      .scr pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        padding: 10px 14px;
+        min-height: 46px;
+      }
+      .note {
+        font-size: 18px;
+        min-height: 3.4em;
+        margin: 16px 0 10px;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 18px 40px;
+        margin: 0;
+      }
+      dt {
+        font-weight: 600;
+      }
+      dd {
+        margin: 2px 0 0;
+        color: var(--soft);
+        font-size: 16px;
+      }
+      .q {
+        margin: 0 0 26px;
+      }
+      .q pre,
+      .prompt {
+        background: var(--pane);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font:
+          15px/1.6 'JetBrains Mono',
+          monospace;
+        overflow-x: auto;
+        margin: 8px 0 12px;
+        max-width: 640px;
+      }
+      .prompt {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        max-width: 760px;
+      }
+      .opts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .opts button {
+        font-weight: 500;
+        border-color: var(--line);
+        text-align: left;
+      }
+      .opts .r {
+        background: var(--tag);
+        color: var(--tagink);
+        border-color: var(--tag);
+        opacity: 1;
+      }
+      .opts .w {
+        border-color: var(--coral);
+        opacity: 1;
+      }
+      .why {
+        margin: 10px 0 0;
+      }
+      .opts [aria-pressed='true'] {
+        background: var(--tag);
+        color: var(--tagink);
+        border-color: var(--tag);
+      }
+      .words {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 4px 40px;
+        margin-top: 24px;
+        align-items: start;
+      }
+      .words details {
+        border-top: 1px solid var(--line);
+        margin: 0;
+        padding: 6px 0;
+      }
+      .words summary {
+        font-size: 19px;
+        text-decoration: none;
+      }
+      .words summary::after {
+        content: 'Check';
+        margin-left: auto;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--soft);
+      }
+      .words [open] summary::after {
+        content: 'Hide';
+      }
+      .words p {
+        margin: 0 0 10px;
+      }
+      .under {
+        border-top: 1px solid light-dark(#b9cf9a, #2b6b5f);
+        margin: 0;
+        padding: 4px 0;
+      }
+      .under summary {
+        font-size: 19px;
+      }
+    </style>
+    <style>
+      .lab {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #06201b;
+        color: #e3efe9;
+        margin-top: 14px;
+        border: 1px solid light-dark(#06201b, #21443d);
+      }
+      .lab .bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 52px;
+        padding: 4px 8px 4px 16px;
+        font:
+          600 15px Inter,
+          sans-serif;
+        background: #0b2e27;
+        color: #cfe3da;
+      }
+      .lab .bar span {
+        margin-right: auto;
+      }
+      .lab button {
+        border-color: #ffffff40;
+        color: #e3efe9;
+        padding: 8px 14px;
+      }
+      .lab .main {
+        background: var(--lime);
+        color: #06201b;
+        border-color: var(--lime);
+      }
+      .ed {
+        position: relative;
+        display: grid;
+        grid-template-columns: 46px minmax(0, 1fr);
+        font:
+          16px/26px 'JetBrains Mono',
+          ui-monospace,
+          monospace;
+        min-height: 290px;
+      }
+      .ed .nums {
+        padding: 12px 10px 12px 0;
+        text-align: right;
+        color: #6f938a;
+        white-space: pre;
+        user-select: none;
+      }
+      .ed .wrap {
+        position: relative;
+        overflow: hidden;
+      }
+      .ed pre,
+      .ed textarea {
+        margin: 0;
+        padding: 12px 14px 12px 4px;
+        font: inherit;
+        border: 0;
+        border-radius: 0;
+        white-space: pre;
+        tab-size: 4;
+        letter-spacing: 0;
+      }
+      .ed pre {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        color: #e3efe9;
+        will-change: transform;
+      }
+      .ed textarea {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 290px;
+        background: transparent;
+        color: transparent;
+        caret-color: #fff;
+        resize: none;
+        overflow: auto;
+        outline: 0;
+      }
+      .ed:focus-within {
+        box-shadow: inset 3px 0 var(--lime);
+      }
+      .ed .k {
+        color: #ffa08f;
+      }
+      .ed .s {
+        color: #cfeb9a;
+      }
+      .ed .c {
+        color: #85a69d;
+      }
+      .ed .n {
+        color: #9fd8ff;
+      }
+      .keys {
+        display: none;
+        gap: 6px;
+        padding: 6px 8px;
+        overflow-x: auto;
+        background: #0b2e27;
+      }
+      .keys button {
+        flex: none;
+        min-width: 44px;
+        padding: 6px 10px;
+        font:
+          16px 'JetBrains Mono',
+          monospace;
+      }
+      @media (pointer: coarse) {
+        .keys {
+          display: flex;
+        }
+      }
+      .term {
+        border-left: 1px solid #1d453c;
+        display: flex;
+        flex-direction: column;
+      }
+      .tout {
+        flex: 1;
+        padding: 12px 16px;
+        font:
+          15px/1.6 'JetBrains Mono',
+          ui-monospace,
+          monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        min-height: 200px;
+        max-height: 430px;
+        overflow-y: auto;
+      }
+      .tout .p {
+        color: #8fd3a8;
+      }
+      .tout .e {
+        color: #ffa595;
+      }
+      .tout input {
+        all: unset;
+        font: inherit;
+        font-size: 16px;
+        display: inline-block;
+        width: min(100%, 20ch);
+        color: #fff;
+        border-bottom: 1.5px solid var(--lime);
+        caret-color: #fff;
+      }
+      .tout input:focus-visible {
+        border-bottom-color: var(--coral);
+      }
+      .tout input.cmd {
+        width: calc(100% - 3ch);
+        border-bottom-color: #ffffff30;
+      }
+      @media (max-width: 820px) {
+        .lab,
+        .see {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .term {
+          border-left: 0;
+          border-top: 1px solid #1d453c;
+        }
+        .ed,
+        .ed textarea {
+          min-height: 230px;
+        }
+        .tout {
+          min-height: 130px;
+        }
+      }
+      .msg {
+        margin: 14px 0 0;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: var(--pane);
+        max-width: none;
+      }
+      .msg.ok {
+        background: light-dark(#e6f5c8, #18574b);
+      }
+      .msg p:last-child {
+        margin: 0;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .tabs button {
+        border-color: var(--line);
+        font-weight: 500;
+        text-align: left;
+      }
+      .tabs [aria-pressed='true'] {
+        background: var(--tag);
+        color: var(--tagink);
+        border-color: var(--tag);
+      }
+      .tick::before {
+        content: '';
+        display: inline-block;
+        width: 11px;
+        height: 6px;
+        border: solid currentColor;
+        border-width: 0 0 2.5px 2.5px;
+        transform: rotate(-45deg) translate(1px, -3px);
+        flex: none;
+      }
+      .share {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 30px 44px;
+        align-items: start;
+      }
+      .share img {
+        width: 100%;
+        border-radius: 10px;
+        display: block;
+        border: 1px solid var(--line);
+      }
+      .share label {
+        display: block;
+        font-weight: 600;
+        margin: 0 0 16px;
+      }
+      .share label input,
+      .share label textarea {
+        margin-top: 6px;
+        font-weight: 400;
+      }
+      #ptext {
+        min-height: 330px;
+      }
+      @media (max-width: 820px) {
+        .share {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      footer {
+        color: var(--soft);
+        font-size: 15px;
+        padding-block: 26px 40px;
+      }
+    </style>
+    <footer class="in">
+      Manabi is Japanese for learning. Python runs inside your browser with
+      <a href="https://brython.info" target="_blank" rel="noopener">Brython</a>. Your code and progress stay in this
+      browser. Clearing its data removes them.
+    </footer>
+    <script src="lessons.js" defer></script>
+    <script src="js/main.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+name: Something confused me
+description: The most useful thing you can send. No question is too small.
+title: "Confusing: "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which lesson or project?
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you expect, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: click
+    attributes:
+      label: If it clicked in the end, what helped?

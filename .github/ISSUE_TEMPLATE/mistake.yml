@@ -1,0 +1,20 @@
+name: Something is wrong
+description: A mistake in a lesson, a check that fails good code, or a broken page.
+title: "Wrong: "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong? Paste your code if a check failed it.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone or computer, and which browser?

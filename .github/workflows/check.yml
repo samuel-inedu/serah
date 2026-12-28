@@ -1,0 +1,25 @@
+name: Check every lesson
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python src/build.py
+      - name: lessons.js matches the lesson files
+        run: git diff --exit-code lessons.js
+      - run: python tests/verify.py
+      - run: python tests/page.py

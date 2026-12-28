@@ -1,0 +1,12 @@
+__pycache__/
+tests/lessons.json
+.venv/
+.env
+
+# Yours only. Never goes to GitHub.
+private/
+
+# Your own Claude Code settings
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
