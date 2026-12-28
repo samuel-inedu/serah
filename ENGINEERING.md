@@ -59,6 +59,5 @@ We left out his advice on specific frameworks, because we don't use one. Closure
 
 - Search engines see one page, because lessons sit behind `#` addresses. Phase 2 should give each lesson its own page.
 - Progress lives in one browser. Clearing its data loses it.
-- `pylib.js` was cut from Brython 3.15.1 with a one-off script. Before updating Brython, make that a proper build step.
 - Splitting the code into small files made lessons appear about half a second later in our worst-case test, which was a slow phone and a basic test server. Measure it again on the live site.
 - The voice, and saving the LinkedIn picture, haven't been tested on real phones.

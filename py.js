@@ -16,7 +16,11 @@ const seeded = (a) => () => {
 importScripts('brython.min.js', 'pylib.js');
 const RUNNER = `
 from browser import self as w
-import sys, json as _json, re as _re
+import sys
+# Brython's json looks for a faster helper called _json, which we leave out because it's large.
+# None tells Python it isn't here. Without this, it asks the network five times.
+sys.modules['_json'] = None
+import json as _json, re as _re
 _modules = sys.modules
 
 class _Out:
