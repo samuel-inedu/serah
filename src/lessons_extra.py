@@ -14,6 +14,7 @@ PIC = {
     "libraries": "You don't build an oven to bake bread. You use one that somebody else made and tested, and you get on with the bread.",
     "apis": "The dining room is what the customer sees, and people call that the front end. The kitchen is where the work happens, and that's the back end. The waiter carries orders in and food out. The waiter is the API.",
     "tests": "Before a plane takes off, the crew go through the same checklist every time, even if it flew perfectly yesterday. A test is that checklist for your code.",
+    "nextword": "Someone sings \"Happy birthday to\", and \"you\" is in your head before they finish. You didn't look it up. You've heard it so often that it comes by itself. It would come just as fast on a day when it's nobody's birthday.",
 }
 
 # Why the clean solution is written the way it is: fix, make, ai.
@@ -77,6 +78,11 @@ CLEAN = {
         "Zero is handled first. The tests stayed as they were, because they say what you want.",
         "Each method does one job. The tests read like a list of promises.",
         "`key=len` tells `max` what longest means. The new test shows what went wrong, so it can't come back quietly.",
+    ],
+    "nextword": [
+        "`len(words) - 1` is the number of pairs, not the number of words. It also copes with one word, where there are no pairs at all.",
+        "It keeps every repeat, so the list is also the count. Nothing is thrown away before you know what you'll need.",
+        "Not knowing is dealt with first and leaves early. A guess can never be mistaken for an answer.",
     ],
 }
 
