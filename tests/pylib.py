@@ -1,4 +1,5 @@
-"""Starting Python must not ask for files we don't have. Each one is a wasted trip on a weak signal."""
+"""Python must never ask the network for a library we don't have. Each try is a wasted trip on a weak signal,
+and enough slow ones run past the 5 second limit, so people are told they wrote an endless loop."""
 
 import functools, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
@@ -48,6 +49,13 @@ with sync_playwright() as p:
     need('pylib.js' in asked, 'the test really did see Python being downloaded')
     need(not missing, f'starting Python asks for no missing files {missing}')
     need(EXPECTED in out, 'json, math, random and re give the right answers' + ('' if EXPECTED in out else ': ' + out))
+    for name in ('numpy', 'datetime', 'numpy.linalg'):
+        top = name.split('.')[0]
+        g.fill('#lab-code', f'print("trying {name}")\nimport {name}')
+        g.click('#lab [data-run]')
+        g.locator('.tout', has_text=f'trying {name}').wait_for()
+        need(f"No module named '{top}'" in g.inner_text('.tout'), f'import {name} says it is not here')
+    need(not missing, f'a library we do not have is never looked for on the network {missing}')
     b.close()
 print('PROBLEMS:', bad)
 sys.exit(bad)

@@ -14,13 +14,13 @@ const seeded = (a) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 importScripts('brython.min.js', 'pylib.js');
+// Every library we have is in pylib.js. Brython would also look for missing ones on the network, several requests each,
+// so on a slow connection `import numpy` ran out of time and was called an endless loop. Now it looks only in pylib.js.
+const { finders } = __BRYTHON__;
+finders.stdlib_static = finders.path = finders.VFS;
 const RUNNER = `
 from browser import self as w
-import sys
-# Brython's json looks for a faster helper called _json, which we leave out because it's large.
-# None tells Python it isn't here. Without this, it asks the network five times.
-sys.modules['_json'] = None
-import json as _json, re as _re
+import sys, json as _json, re as _re
 _modules = sys.modules
 
 class _Out:
