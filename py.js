@@ -142,12 +142,21 @@ def _near(name, names):
         if d[-1] < score and d[-1] < max(2, len(name) // 2 + 1): best, score = n, d[-1]
     return best
 
+# Libraries that come with Python on any computer, but aren't in pylib.js. Take one off this list if you add it there.
+LEFT_OUT = """abc argparse array ast asyncio base64 bisect calendar cmath collections colorsys concurrent configparser
+contextlib copy csv dataclasses datetime decimal difflib email fractions functools getpass glob graphlib hashlib heapq
+html http inspect io itertools logging multiprocessing operator pathlib pickle platform pprint queue secrets shutil
+socket sqlite3 statistics string struct subprocess tempfile textwrap threading time timeit tkinter tomllib traceback
+turtle typing unittest urllib uuid warnings webbrowser xml zipfile zlib zoneinfo""".split()
+
 def _message(e, ns):
     m = str(e)
     if isinstance(e, KeyError) and e.args: m = repr(e.args[0])
     if isinstance(e, TypeError):
         r = _re.match("unsupported operand type.s. for .: 'str' and '(.+)'", m)
         if r and '+' in m: m = 'can only concatenate str (not "%s") to str' % r.group(1)
+    if isinstance(e, ModuleNotFoundError) and (e.name or '').split('.')[0] in LEFT_OUT:
+        m += ". It's a real part of Python, but this small editor leaves it out. It works in Python on your own computer."
     if m == 'string indices must be integers': m += ", not 'str'"
     if isinstance(e, NameError) and 'Did you mean' not in m:
         r = _re.match("name '(.+)' is not defined", m)

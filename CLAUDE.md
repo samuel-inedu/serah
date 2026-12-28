@@ -70,7 +70,7 @@ The learner doesn't care which tools we used. They care that it works on an old 
 
 ## Before you say it's done
 
-Run `python src/build.py`, then `python tests/verify.py` and `python tests/page.py`. Both must end with `PROBLEMS: 0`. The first means every solution passes, every starting version fails, and the examples match real Python. The second means the page is still light, works without anyone else's server, and copes when things fail. If you changed `py.js` or the Python library, run `python tests/pylib.py` too. Then try the change in a browser at 375 pixels wide. Before anything goes public, go through the list in `ENGINEERING.md`.
+Run `python src/build.py`, then `python tests/verify.py` and `python tests/page.py`. Both must end with `PROBLEMS: 0`. The first means every solution passes, every starting version fails, and the examples match real Python. The second means the page is still light, works without anyone else's server, and copes when things fail. If you changed `py.js` or the Python library, run `python tests/pylib.py` and `python tests/messages.py` too. Then try the change in a browser at 375 pixels wide. Before anything goes public, go through the list in `ENGINEERING.md`.
 
 ## Don't
 

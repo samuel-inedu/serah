@@ -32,6 +32,7 @@ The site is plain files. No server runs our code, so it costs nothing to host an
 | `tests/verify.py` | Checks every answer and every starting version | A wrong lesson would teach many people the wrong thing |
 | `tests/page.py` | Checks size, labels, tap targets and what happens when things fail | Most learners won't have a fast phone or a good signal |
 | `tests/pylib.py` | Checks that Python never looks on the network for a library we don't have | Each try is a wasted trip, and slow ones were mistaken for an endless loop |
+| `tests/messages.py` | Checks that error messages are true | A beginner believes what the message says |
 | `fonts/` | Our own copies of the fonts | Opening a page never contacts another company's server |
 
 ## What happens when someone presses "Check my answer"
