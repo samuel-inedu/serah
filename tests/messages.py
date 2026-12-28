@@ -73,6 +73,23 @@ with sync_playwright() as p:
 
     lies = [m for m in LEFT_OUT if m not in sys.stdlib_module_names]
     need(LEFT_OUT and not lies, f'every library on the list really comes with Python {lies}')
+    # Python only works out an assert's message when the check fails. Ours has to, or a right answer can crash.
+    for src, want in (
+        ('d = {}\nassert True, d["nope"]\nprint("fine")', 'fine'),
+        ('bad = []\nassert not bad, bad[0]\nprint("fine")', 'fine'),
+        ('def why():\n    print("worked out")\nassert 1, why()\nprint("fine")', 'fine'),
+        ('bad = [7]\nassert not bad, bad[0]', 'AssertionError: 7'),
+        ('assert 1 == 2, "they differ"', 'AssertionError: they differ'),
+        ('assert []', 'AssertionError'),
+        ('assert 0, 1 / 0', 'ZeroDivisionError: division by zero'),
+        ('class A:\n    def __len__(self): return 0\nassert A(), "empty"', 'AssertionError: empty'),
+        ('def ok(x):\n    assert x, "inside"\n    return x\nassert ok(1) == 2, f"got {ok(1)}"', 'AssertionError: got 1'),
+        ('def g():\n    assert (yield 1), "nothing sent"\n    yield 2\ni = g()\nprint(next(i), i.send(5))', '1 2'),
+        ('x = [1]\nassert (n := len(x)) == 1 and x, n\nprint(n)', '1'),
+    ):
+        got = run(src).split('\n')
+        need(got == [want] or (len(got) > 1 and got[-1] == want and 'Error' in want), f'{src!r}: {got[-1]}')
+
     here = [m for m in LEFT_OUT if NOTE not in run(f'import {m}')]
     need(LEFT_OUT and not here, f'none of them is in the editor {here}')
 

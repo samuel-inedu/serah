@@ -312,6 +312,17 @@ self.pyclear = () => {
   buf = '';
 };
 self.pyget = () => buf;
+// Brython turns `assert test, message` into one call given both parts, so the message was worked out even when the test
+// passed, and could crash a right answer. Now the message is only reached when the test fails.
+const { Assert } = __BRYTHON__.ast;
+const write = Assert.prototype.to_js;
+Assert.prototype.to_js = function (scopes) {
+  if (__BRYTHON__.is_none(this.msg)) return write.call(this, scopes);
+  const part = (node, js) => ({ value: Object.create(node, { to_js: { value: (s) => js(node.to_js(s)) } }) });
+  const test = part(this.test, (js) => `$B.passed = $B.$bool(${js})`);
+  const msg = part(this.msg, (js) => `$B.passed || (${js})`);
+  return write.call(Object.create(this, { test, msg }), scopes);
+};
 let boot = null;
 try {
   __BRYTHON__.runPythonSource(RUNNER, 'runner');
