@@ -14,6 +14,17 @@ const seeded = (a) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 importScripts('brython.min.js', 'pylib.js');
+// When a line is indented too far, Brython finds it, reads on to the end, and then names the end instead.
+// Name the line it found. A line that isn't indented enough was only called "invalid syntax", so say what's wrong too.
+const parser = __BRYTHON__._PyPegen;
+const explain = parser.set_syntax_error;
+parser.set_syntax_error = (p, t) => {
+  const why = t.num_type === __BRYTHON__.py_tokens.INDENT ? 'unexpected indent' : t.message;
+  if (!/indent/.test(why)) return explain(p, t);
+  const { IndentationError } = __BRYTHON__.builtins;
+  const place = [t.lineno, t.col_offset, t.end_lineno, t.end_col_offset, t.line];
+  return __BRYTHON__.raise_error_known_location(IndentationError, p.filename, ...place, why);
+};
 // Every library we have is in pylib.js. Brython would also look for missing ones on the network, several requests each,
 // so on a slow connection `import numpy` ran out of time and was called an endless loop. Now it looks only in pylib.js.
 const { finders } = __BRYTHON__;
@@ -191,11 +202,11 @@ def _say(s): w.pyout(s + chr(10))
 def _error(e, src, ns):
     lines = src.split(chr(10))
     if isinstance(e, SyntaxError):
-        n = e.lineno or 1; m = str(e.msg)
+        n = min(e.lineno or 1, len(src.splitlines()) or 1); m = str(e.msg)  # never a line after the last one
         line = lines[n-1] if 0 < n <= len(lines) else ''
         for i, l in enumerate(lines, 1):
             q = None; k = 0
-            if chr(34)*3 in src or chr(39)*3 in src: break
+            if chr(34)*3 in src or chr(39)*3 in src or m.startswith(('unexpected indent', 'unindent')): break
             while k < len(l):
                 c = l[k]
                 if q:
