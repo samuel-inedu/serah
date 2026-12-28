@@ -196,6 +196,35 @@ with sync_playwright() as p:
     g.goto(U + '#run')
     g.click('#lab [data-run]')
     need('Loading Python' in g.inner_text('.tout'), 'explains the wait on a slow connection')
+    # Start over must never lose someone's work
+    for page, first in (('run', 'print("Lesson 1)'), ('project-board', '')):
+        g = b.new_context(viewport={'width': 360, 'height': 600}).new_page()
+        g.goto(U + '#' + page)
+        back = g.get_by_role('button', name='Bring my code back')
+        code = lambda: g.input_value('#lab-code')
+        g.click('[data-reset]')
+        nothing_yet = not back.is_visible()
+        g.fill('#lab-code', 'print("old work")')
+        g.evaluate("document.querySelector('#lab').scrollIntoView()")
+        g.click('[data-reset]')
+        cleared = code().startswith(first) and 'old work' not in code()
+        offered = back.is_visible() and g.evaluate(
+            "document.querySelector('[data-back]').getBoundingClientRect().bottom <= innerHeight"
+        )
+        if offered:
+            g.fill('#lab-code', 'print("new work")')
+            g.click('[data-hint]')
+            back.click()
+            returned = 'old work' in code()
+            back.click()
+            swapped = 'new work' in code()
+            back.click()
+            g.wait_for_timeout(600)
+            g.reload()
+        need(
+            nothing_yet and cleared and offered and returned and swapped and 'old work' in code(),
+            f'Start over can be undone, and typing something new first loses nothing ({page})',
+        )
     b.close()
 print('PROBLEMS:', bad)
 sys.exit(bad)
