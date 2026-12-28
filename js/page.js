@@ -10,8 +10,8 @@ const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const md = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 const VIDEO = 'https://www.youtube.com/watch?v=nLRL_NcnK-4&t=';
-// Fill this in once the project is on GitHub, for example 'https://github.com/you/manabi'. The feedback links then appear.
-const REPO = '';
+// The project on GitHub. The feedback links use it, and disappear if this is empty.
+const REPO = 'https://github.com/samuel-inedu/serah';
 const KIND = { fix: 'Fix it', make: 'Build it', ai: "Check the AI's work" };
 
 const seg = (name, opts, val) =>
