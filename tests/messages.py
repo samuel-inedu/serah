@@ -78,6 +78,39 @@ with sync_playwright() as p:
 
     why = g.evaluate(SEND, ['check', {'src': 'import time', 'tests': [[[], 'pass']]}])['res'].get('why', '')
     need("No module named 'time'" in why and NOTE in why, 'Check my answer says so too')
+
+    # Our checks answer a learner's quiz like a person would, from what's on the screen. A quiz that works has to pass.
+    g.add_script_tag(url='lessons.js')
+    ASK = 'input(card["q"] + " ")'
+    SHOW = {
+        'inside input': ASK,
+        'with print': '(print(card["q"]), input("> "))[1]',
+        'with nothing in input': '(print("Question:", card["q"]), input())[1]',
+        'in capitals': 'input(card["q"].upper() + " ")',
+        'over two lines': 'input(card["q"].replace(" ", chr(10), 1) + " ")',
+    }
+    for name, find in (
+        ('quiz project', 'PROJECTS.find(p => p.id == "quizgame")'),
+        ('lesson 5', 'LESSONS.find(l => l.id == "collections").ex.find(e => e.a.includes("Score:"))'),
+    ):
+        job = g.evaluate(find)
+        need(job['a'].count(ASK) == 1, f'{name}: the given answer asks with {ASK}')
+
+        def check(src):
+            r = g.evaluate(SEND, ['check', {'src': src, 'tests': job['T']}])['res']
+            return 'passes' if r['ok'] else r['why']
+
+        for how, code in SHOW.items():
+            got = check(job['a'].replace(ASK, code))
+            need(got == 'passes', f'{name}, question shown {how}: {got}')
+        # The first question is also part of the second one, so the answer has to come from the whole question.
+        alike = 'cards[0]["q"] = "What is a list"\ncards[1]["q"] = "What is a list index?"\n'
+        got = check(job['a'].replace(']\n', ']\n' + alike, 1).replace(ASK, SHOW['with print']))
+        need(got == 'passes', f'{name}, two questions that look alike: {got}')
+        got = check(job['a'].replace('card["a"]', '"text"'))
+        need(got != 'passes', f'{name}, a quiz that marks answers wrongly fails: {got}')
+        got = check(job['a'].replace(ASK, 'input("> ")'))
+        need("couldn't see" in got, f'{name}, a quiz that never shows its question is told so: {got}')
     b.close()
 print('PROBLEMS:', bad)
 sys.exit(bad)
