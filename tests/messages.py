@@ -59,6 +59,13 @@ with sync_playwright() as p:
         ('raise AttributeError("my own")', 'AttributeError: my own'),
         ('try:\n    from math import nope\nexcept ImportError as e:\n    print(e)', "cannot import name 'nope' from 'math'"),
         ('from math import sqrt as s, floor\nprint(s(9), floor(2.5))', '3.0 2'),
+        # One letter is never a misspelling of another. Here `self.` is what's missing.
+        ('class Card:\n    def __init__(self, q, a):\n        self.q = q\n        a = a\nprint(Card(1, 2).a)', "AttributeError: 'Card' object has no attribute 'a'"),
+        ('a = 3\nb = 4\nprint(c)', "NameError: name 'c' is not defined"),
+        ('import os\nos.enviro', "AttributeError: module 'os' has no attribute 'enviro'. Did you mean: 'environ'?"),
+        ('import requests.exceptions\nprint("fine")', 'fine'),
+        ('import requests\nrequests.gett("x")', "AttributeError: module 'requests' has no attribute 'gett'. Did you mean: 'get'?"),
+        ('import os\nos.path.exist("x")', "AttributeError: module 'os.path' has no attribute 'exist'. Did you mean: 'exists'?"),
         ('import os.path\nprint(os.path.exists("x"))', 'False'),
     ):
         last = run(src).split('\n')[-1]

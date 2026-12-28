@@ -139,12 +139,13 @@ def _remove(p):
     if p not in FILES: raise FileNotFoundError("[Errno 2] No such file or directory: '%s'" % p)
     del FILES[p]
 osmod.remove = _remove
-osmod.path = _Mod(); osmod.path.exists = lambda p: p in FILES
+osmod.path = _Mod(); osmod.path.__name__ = 'os.path'; osmod.path.exists = lambda p: p in FILES
 
 def _fresh():
     _modules['requests'] = requests; _modules['os'] = osmod; _modules['os.path'] = osmod.path; _modules['requests.exceptions'] = requests
 
 def _near(name, names):
+    if len(name) < 2: return None  # any other single letter would look close
     best, score = None, 3
     for n in names:
         if n.startswith('_') or abs(len(n) - len(name)) > 2: continue
@@ -171,6 +172,7 @@ def _message(e, ns):
     if isinstance(e, ModuleNotFoundError) and (e.name or '').split('.')[0] in LEFT_OUT:
         m += ". It's a real part of Python, but this small editor leaves it out. It works in Python on your own computer."
     if m == 'string indices must be integers': m += ", not 'str'"
+    if isinstance(e, AttributeError) and isinstance(e.obj, _Mod): m = m.replace("'_Mod' object", "module '%s'" % e.obj.__name__)
     if 'Did you mean' not in m:
         r = _re.match("cannot import name '(.+)' from '(.+)'", m) if isinstance(e, ImportError) else None
         name, there = (r.group(1), _modules.get(r.group(2))) if r else (e.name, e.obj) if isinstance(e, AttributeError) else (None, None)
