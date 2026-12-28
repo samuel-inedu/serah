@@ -42,6 +42,11 @@ with sync_playwright() as p:
         need('No module named' in out and NOTE not in out, f"{src}: keeps Python's normal message")
     need(run('import math, json, random, os, re, sys\nprint("fine")') == 'fine', 'libraries we have still work')
 
+    lies = [m for m in LEFT_OUT if m not in sys.stdlib_module_names]
+    need(LEFT_OUT and not lies, f'every library on the list really comes with Python {lies}')
+    here = [m for m in LEFT_OUT if NOTE not in run(f'import {m}')]
+    need(LEFT_OUT and not here, f'none of them is in the editor {here}')
+
     # Lesson 1 says to go to the line the error names, so it has to be the line real Python names.
     for src in (
         'x = 1\n  y = 2\nprint(x)',
@@ -68,11 +73,6 @@ with sync_playwright() as p:
             want = [f'File "main.py", line {e.lineno}', e.text.strip(), f'{type(e).__name__}: {e.msg}']
         got = [line.strip() for line in run(src).split('\n')]
         need(got == want, f'{src!r}: {got}' + ('' if got == want else f' but Python says {want}'))
-
-    lies = [m for m in LEFT_OUT if m not in sys.stdlib_module_names]
-    need(LEFT_OUT and not lies, f'every library on the list really comes with Python {lies}')
-    here = [m for m in LEFT_OUT if NOTE not in run(f'import {m}')]
-    need(LEFT_OUT and not here, f'none of them is in the editor {here}')
 
     why = g.evaluate(SEND, ['check', {'src': 'import time', 'tests': [[[], 'pass']]}])['res'].get('why', '')
     need("No module named 'time'" in why and NOTE in why, 'Check my answer says so too')

@@ -14,10 +14,6 @@ const seeded = (a) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 importScripts('brython.min.js', 'pylib.js');
-// Every library we have is in pylib.js. Brython would also look for missing ones on the network, several requests each,
-// so on a slow connection `import numpy` ran out of time and was called an endless loop. Now it looks only in pylib.js.
-const { finders } = __BRYTHON__;
-finders.stdlib_static = finders.path = finders.VFS;
 // When a line is indented too far, Brython finds it, reads on to the end, and then names the end instead.
 // Name the line it found. A line that isn't indented enough was only called "invalid syntax", so say what's wrong too.
 const parser = __BRYTHON__._PyPegen;
@@ -29,6 +25,10 @@ parser.set_syntax_error = (p, t) => {
   const place = [t.lineno, t.col_offset, t.end_lineno, t.end_col_offset, t.line];
   return __BRYTHON__.raise_error_known_location(IndentationError, p.filename, ...place, why);
 };
+// Every library we have is in pylib.js. Brython would also look for missing ones on the network, several requests each,
+// so on a slow connection `import numpy` ran out of time and was called an endless loop. Now it looks only in pylib.js.
+const { finders } = __BRYTHON__;
+finders.stdlib_static = finders.path = finders.VFS;
 const RUNNER = `
 from browser import self as w
 import sys, json as _json, re as _re
