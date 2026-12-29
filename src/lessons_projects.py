@@ -454,6 +454,7 @@ LESSON_TIME = dict(
     libraries=(45, 75),
     apis=(60, 90),
     tests=(75, 120),
+    nextword=(60, 90),
 )
 # For each project: its time frame, and the smallest version worth running first.
 PLAN = {
@@ -469,4 +470,5 @@ PLAN = {
     "teams": (30, 60, "Two teams from a mixed list."),
     "umbrella": (60, 90, "Lagos only, with the good reply."),
     "companion": (180, 360, "`add` and `answer`, with one passing test."),
+    "suggest": (60, 120, "One word in, its most common next word out, learned from one sentence."),
 }
